@@ -17,29 +17,16 @@ The following parameters are configurable for the API Client:
 | http_callback | `HttpCallBack` | The Http CallBack allows defining callables for pre and post API calls. |
 | proxy_settings | [`ProxySettings`](../doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
 | logging_configuration | [`LoggingConfiguration`](../doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| petstore_auth_credentials | [`PetstoreAuthCredentials`](auth/oauth-2-implicit-grant.md) | The credential object for OAuth 2 Implicit Grant |
-| api_key_credentials | [`ApiKeyCredentials`](auth/custom-header-signature.md) | The credential object for Custom Header Signature |
 
 The API client can be initialized as follows:
 
 ## Code-Based Client Initialization
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 client = Client.new(
-  petstore_auth_credentials: PetstoreAuthCredentials.new(
-    oauth_client_id: 'OAuthClientId',
-    oauth_redirect_uri: 'OAuthRedirectUri',
-    oauth_scopes: [
-      OauthScopePetstoreAuth::WRITEPETS,
-      OauthScopePetstoreAuth::READPETS
-    ]
-  ),
-  api_key_credentials: ApiKeyCredentials.new(
-    api_key: 'api_key'
-  ),
   environment: Environment::PRODUCTION,
   logging_configuration: LoggingConfiguration.new(
     log_level: Logger::INFO,
@@ -56,8 +43,8 @@ client = Client.new(
 ## Environment-Based Client Initialization
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 # Create client from environment
 client = Client.from_env
@@ -65,7 +52,7 @@ client = Client.from_env
 
 See the [`Environment-Based Client Initialization`](../doc/environment-based-client-initialization.md) section for details.
 
-## Swagger Petstore - OpenAPI 3.0 Client
+## CCIP directory and configuration REST API (v1) Client
 
 The gateway for the SDK. This class acts as a factory for the Apis and also holds the configuration of the SDK.
 
@@ -73,7 +60,7 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 
 | Name | Description |
 |  --- | --- |
-| pet | Gets PetApi |
-| store | Gets StoreApi |
-| user | Gets UserApi |
+| chains | Gets ChainsApi |
+| tokens | Gets TokensApi |
+| lanes | Gets LanesApi |
 

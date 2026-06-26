@@ -4,11 +4,11 @@
 $LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
 
 # Require the gem
-require 'swagger_petstore_open_api30'
+require 'ccip_directory_and_configuration_rest_api_v1'
 
-puts 'SwaggerPetstoreOpenApi30 SDK loaded!'
-puts 'You can now create a client with: client = SwaggerPetstoreOpenApi30::Client.new'
-puts 'Or use from_env: client = SwaggerPetstoreOpenApi30::Client.from_env'
+puts 'CcipDirectoryAndConfigurationRestApiV1 SDK loaded!'
+puts 'You can now create a client with: client = CcipDirectoryAndConfigurationRestApiV1::Client.new'
+puts 'Or use from_env: client = CcipDirectoryAndConfigurationRestApiV1::Client.from_env'
 
 # Start an interactive IRB session
 require 'irb'

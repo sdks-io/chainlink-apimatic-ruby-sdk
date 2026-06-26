@@ -19,7 +19,7 @@ In order to provide custom logger implementation, the `AbstractLogger` class mus
 require 'ougai'
 require 'logger'
 
-include SwaggerPetstoreOpenApi30
+include CcipDirectoryAndConfigurationRestApiV1
 
 
 class CustomLogger < AbstractLogger
@@ -38,8 +38,8 @@ end
 Following is how the custom logger implementation can be injected in the SDK client.
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 client = Client.new(
   logging_configuration: LoggingConfiguration.new(

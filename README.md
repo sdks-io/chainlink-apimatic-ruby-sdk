@@ -1,35 +1,29 @@
 
-# Getting Started with Swagger Petstore - OpenAPI 3.0
+# Getting Started with CCIP directory and configuration REST API (v1)
 
 ## Introduction
 
-This is a sample Pet Store Server based on the OpenAPI 3.0 specification.  You can find out more about
-Swagger at [https://swagger.io](https://swagger.io). In the third iteration of the pet store, we've switched to the design first approach!
-You can now help us improve the API whether it's by making changes to the definition itself or to the code.
-That way, with time, we can improve the API in general, and expose some of the new features in OAS3.
+**Deprecation:** This CCIP Directory and configuration REST API (v1), including `/api/ccip/v1/*` on docs.chain.link, is **planned for deprecation soon**. Timelines and migration guidance will be published in the [CCIP Tools documentation](https://docs.chain.link/ccip/tools/). For new integrations, prefer the [CCIP Tools REST API (v2)](https://docs.chain.link/ccip/tools/api/) where it meets your needs.
 
-Some useful links:
+REST API for CCIP supported chains, tokens, lanes, and related configuration on docs.chain.link. This is distinct from the CCIP Tools REST API (v2), which covers messages, lane latency, intents, and related tooling (https://docs.chain.link/ccip/tools/api/). For on-chain Solidity, Move, SVM, and TON interfaces, see https://docs.chain.link/ccip/api-reference.
 
-- [The Pet Store repository](https://github.com/swagger-api/swagger-petstore)
-- [The source API definition for the Pet Store](https://github.com/swagger-api/swagger-petstore/blob/master/src/main/resources/openapi.yaml)
-
-Find out more about Swagger: [https://swagger.io](https://swagger.io)
+To get started quickly, you can download our [Postman Collection](/api/ccip/v1/postman-collection.json) which includes all endpoints and example requests.
 
 ## Install the Package
 
 Install the gem from the command line:
 
 ```bash
-gem install chainlink-apimatic-sdk -v 0.0.1
+gem install chainlink-apimatic-sdk -v 0.0.2
 ```
 
 Or add the gem to your Gemfile and run `bundle`:
 
 ```ruby
-gem 'chainlink-apimatic-sdk', '0.0.1'
+gem 'chainlink-apimatic-sdk', '0.0.2'
 ```
 
-For additional gem details, see the [RubyGems page for the chainlink-apimatic-sdk gem](https://rubygems.org/gems/chainlink-apimatic-sdk/versions/0.0.1).
+For additional gem details, see the [RubyGems page for the chainlink-apimatic-sdk gem](https://rubygems.org/gems/chainlink-apimatic-sdk/versions/0.0.2).
 
 ## IRB Console Usage
 
@@ -46,8 +40,8 @@ irb
 Now you can load the SDK in the IRB
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 ```
 
 ### 2. Use IRB within SDK
@@ -55,7 +49,7 @@ include SwaggerPetstoreOpenApi30
 Open your system terminal (Command Prompt, Git Bash or macOS Terminal) and navigate to the root folder of SDK.
 
 ```
-cd path/to/swagger_petstore_open_api30
+cd path/to/ccip_directory_and_configuration_rest_api_v1
 ```
 
 Now you can start the preconfigured irb console by running the following command
@@ -68,13 +62,13 @@ ruby bin/console
 
 ## Initialize the API Client
 
-**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/client.md)
+**_Note:_** Documentation for the client can be found [here.](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/client.md)
 
 The following parameters are configurable for the API Client:
 
 | Parameter | Type | Description |
 |  --- | --- | --- |
-| environment | [`Environment`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/README.md#environments) | The API environment. <br> **Default: `Environment.PRODUCTION`** |
+| environment | [`Environment`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/README.md#environments) | The API environment. <br> **Default: `Environment.PRODUCTION`** |
 | connection | `Faraday::Connection` | The Faraday connection object passed by the SDK user for making requests |
 | adapter | `Faraday::Adapter` | The Faraday adapter object passed by the SDK user for performing http requests |
 | timeout | `Float` | The value to use for connection timeout. <br> **Default: 30** |
@@ -84,31 +78,18 @@ The following parameters are configurable for the API Client:
 | retry_statuses | `Array` | A list of HTTP statuses to retry. <br> **Default: [408, 413, 429, 500, 502, 503, 504, 521, 522, 524]** |
 | retry_methods | `Array` | A list of HTTP methods to retry. <br> **Default: %i[get put]** |
 | http_callback | `HttpCallBack` | The Http CallBack allows defining callables for pre and post API calls. |
-| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
-| logging_configuration | [`LoggingConfiguration`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| petstore_auth_credentials | [`PetstoreAuthCredentials`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/auth/oauth-2-implicit-grant.md) | The credential object for OAuth 2 Implicit Grant |
-| api_key_credentials | [`ApiKeyCredentials`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/auth/custom-header-signature.md) | The credential object for Custom Header Signature |
+| proxy_settings | [`ProxySettings`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
+| logging_configuration | [`LoggingConfiguration`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/logging-configuration.md) | The SDK logging configuration for API calls |
 
 The API client can be initialized as follows:
 
 ### Code-Based Client Initialization
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 client = Client.new(
-  petstore_auth_credentials: PetstoreAuthCredentials.new(
-    oauth_client_id: 'OAuthClientId',
-    oauth_redirect_uri: 'OAuthRedirectUri',
-    oauth_scopes: [
-      OauthScopePetstoreAuth::WRITEPETS,
-      OauthScopePetstoreAuth::READPETS
-    ]
-  ),
-  api_key_credentials: ApiKeyCredentials.new(
-    api_key: 'api_key'
-  ),
   environment: Environment::PRODUCTION,
   logging_configuration: LoggingConfiguration.new(
     log_level: Logger::INFO,
@@ -125,14 +106,14 @@ client = Client.new(
 ### Environment-Based Client Initialization
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 # Create client from environment
 client = Client.from_env
 ```
 
-See the [`Environment-Based Client Initialization`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/environment-based-client-initialization.md) section for details.
+See the [`Environment-Based Client Initialization`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/environment-based-client-initialization.md) section for details.
 
 ## Environments
 
@@ -142,40 +123,34 @@ The SDK can be configured to use a different environment for making API calls. A
 
 | Name | Description |
 |  --- | --- |
-| PRODUCTION | **Default** |
-
-## Authorization
-
-This API uses the following authentication schemes.
-
-* [`petstore_auth (OAuth 2 Implicit Grant)`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/auth/oauth-2-implicit-grant.md)
-* [`api_key (Custom Header Signature)`](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/auth/custom-header-signature.md)
+| PRODUCTION | **Default** Production server |
+| ENVIRONMENT2 | Development server |
 
 ## List of APIs
 
-* [Pet](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/controllers/pet.md)
-* [Store](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/controllers/store.md)
-* [User](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/controllers/user.md)
+* [Chains](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/controllers/chains.md)
+* [Tokens](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/controllers/tokens.md)
+* [Lanes](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/controllers/lanes.md)
 
 ## SDK Infrastructure
 
 ### Configuration
 
-* [ProxySettings](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/proxy-settings.md)
-* [Environment-Based Client Initialization](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/environment-based-client-initialization.md)
-* [AbstractLogger](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/abstract-logger.md)
-* [LoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/logging-configuration.md)
-* [RequestLoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/request-logging-configuration.md)
-* [ResponseLoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/response-logging-configuration.md)
+* [ProxySettings](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/proxy-settings.md)
+* [Environment-Based Client Initialization](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/environment-based-client-initialization.md)
+* [AbstractLogger](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/abstract-logger.md)
+* [LoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/logging-configuration.md)
+* [RequestLoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/request-logging-configuration.md)
+* [ResponseLoggingConfiguration](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/response-logging-configuration.md)
 
 ### HTTP
 
-* [HttpResponse](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/http-response.md)
-* [HttpRequest](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/http-request.md)
+* [HttpResponse](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/http-response.md)
+* [HttpRequest](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/http-request.md)
 
 ### Utilities
 
-* [ApiResponse](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/api-response.md)
-* [ApiHelper](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/api-helper.md)
-* [DateTimeHelper](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.1/doc/date-time-helper.md)
+* [ApiResponse](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/api-response.md)
+* [ApiHelper](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/api-helper.md)
+* [DateTimeHelper](https://www.github.com/sdks-io/chainlink-apimatic-ruby-sdk/tree/0.0.2/doc/date-time-helper.md)
 

@@ -15,11 +15,11 @@ Represents the proxy server configurations for API calls.
 ## Usage Example
 
 ```ruby
-require 'swagger_petstore_open_api30'
-include SwaggerPetstoreOpenApi30
+require 'ccip_directory_and_configuration_rest_api_v1'
+include CcipDirectoryAndConfigurationRestApiV1
 
 
-client = SwaggerPetstoreOpenApi30::Client.new(
+client = CcipDirectoryAndConfigurationRestApiV1::Client.new(
   proxy_settings: ProxySettings.new(
     address: "http://localhost",
     port: 8888,
